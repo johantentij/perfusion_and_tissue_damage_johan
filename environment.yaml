@@ -1,0 +1,17 @@
+name: perfusion
+
+channels:
+    - conda-forge
+
+dependencies:
+    - python=3.9
+    - numpy=1.21.3
+    - fenics
+    - pip 
+    - mpich
+    - mpi4py
+    - cmake
+    - cython
+    - setuptools<70
+    - wheel
+    - pyqt
