@@ -1,8 +1,8 @@
 input:
   inlet_BC_type: DBC
-  inlet_boundary_file: /bf_sim/boundary_condition_file.csv
-  mesh_file: /bf_sim/clustered_mesh.xdmf
-  permeability_folder: permeability/
+  inlet_boundary_file: ./patient_0/bf_sim/boundary_condition_file.csv
+  mesh_file: ./patient_0/bf_sim/clustered_mesh.xdmf
+  permeability_folder: ../brain_meshes/b0000/permeability/
   read_inlet_boundary: true
 optimisation:
   FGtarget: 64.48896831397346
@@ -25,7 +25,7 @@ output:
     perfusion_voluave: null
     press1_surfave: null
     vel1_surfint: null
-  res_fldr: /perfusion/
+  res_fldr: ./patient_0/perfusion/
   res_vars:
     K1: null
     K2: null
@@ -53,7 +53,7 @@ physical:
 simulation:
   coupled_model: true
   cpld_conv_crit: 0.0001
-  fe_degr: 2
+  fe_degr: 1
   feedback_limit: 0.1
   model_type: acv
   perfusion_timestep_hours: 0.5

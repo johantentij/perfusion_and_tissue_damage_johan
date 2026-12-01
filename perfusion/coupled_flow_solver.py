@@ -409,6 +409,27 @@ else:
             node.R2 = float(line[1])
             node.R1 = 0
 
+        # # --- NEW: healthy-state reference pressures ---
+        # # Solve the healthy case with the calibrated resistances, use its pressures as
+        # # RefPressure, and repeat until the reference is self-consistent.
+        # print("Setting reference pressures to the healthy solution.")
+        # for it in range(10):
+        #     with contextlib.redirect_stdout(None):
+        #         Patient.Run1DSteadyStateModel(model="Linear", tol=1e-12, clotactive=False,
+        #                                       PressureInlets=True, coarseCollaterals=coarseCollaterals,
+        #                                       frictionconstant=frictionconstant, scale_resistance=False)
+        #     old_ref = numpy.array([node.RefPressure for node in Patient.Topology.Nodes])
+        #     new_p = numpy.array([node.Pressure for node in Patient.Topology.Nodes])
+        #     Patient.SetReferencePressureFromCurrent()
+        #     change = numpy.linalg.norm(new_p - old_ref) / numpy.linalg.norm(new_p)
+        #     print(f"\tReference pressure update {it}: {change:.3e}")
+        #     if change < 1e-8:
+        #         break
+
+        # # sanity check: healthy radii should now equal the measured radii
+        # dev = max(abs(n.Radius - n.RefRadius) / n.RefRadius for n in Patient.Topology.Nodes)
+        # print(f"\tMax relative deviation healthy radius vs measured radius: {dev:.3e}")
+
 comm.Barrier()
 exit_program = comm.bcast(exit_program, root=0)
 if exit_program:

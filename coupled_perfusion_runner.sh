@@ -20,16 +20,17 @@ then
     echo "The permeability tensor form has been computed already"
 else
     echo "The permeability tensor form will be computed" 
-    mpirun -n 6 python3 permeability_initialiser.py
+    mpirun -n 10 python3 permeability_initialiser.py
 fi
 
-cp -TR ../../bloodflow/DataFiles/DefaultPatient "./patient_0/"
-python3 ../../bloodflow/Blood_Flow_1D/GenerateBloodflowFiles.py "./patient_0/"
+cp -R ../bloodflow/DataFiles/DefaultPatient/ "./patient_0/"
+mkdir -p "./patient_0/perfusion"
+python3 ../bloodflow/Blood_Flow_1D/GenerateBloodflowFiles.py "./patient_0/"
 python3 convert_msh2hdf5.py "./patient_0/bf_sim/clustered_mesh.msh"  "./patient_0/bf_sim/clustered_mesh"
 
 rm -f "./patient_0/bf_sim/Coupled_resistance.csv"
-mpirun -n 6 python3 coupled_flow_solver.py
-cp -TR  ./patient_0/perfusion "./patient_0/perfusion_healthy"
-mpirun -n 6 python3 coupled_flow_solver.py
-cp -TR ./patient_0/perfusion "./patient_0/perfusion_stroke"
+mpirun -n 10 python3 coupled_flow_solver.py
+cp -R  ./patient_0/perfusion/ "./patient_0/perfusion_healthy/"
+mpirun -n 10 python3 coupled_flow_solver.py
+cp -R ./patient_0/perfusion/ "./patient_0/perfusion_stroke/"
 python3 infarct_calculation_thresholds.py --baseline "./patient_0/perfusion_healthy/perfusion.xdmf" --occluded "./patient_0/perfusion_stroke/perfusion.xdmf"
