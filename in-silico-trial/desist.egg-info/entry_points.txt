@@ -1,0 +1,2 @@
+[console_scripts]
+desist = desist.cli.cli:cli

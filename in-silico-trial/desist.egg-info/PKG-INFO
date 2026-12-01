@@ -1,0 +1,52 @@
+Metadata-Version: 2.4
+Name: desist
+Version: 0.1.0
+Summary: Streamline In Silico Computational Trials
+Author-email: m.vanderkolk@uva.nl
+Keywords: in-silico
+Requires-Python: >=3.8, <4
+License-File: LICENSE
+Requires-Dist: click>=7.1.2
+Requires-Dist: PyYAML>=5.3
+Provides-Extra: all
+Requires-Dist: yapf; extra == "all"
+Requires-Dist: tox; extra == "all"
+Requires-Dist: flake8; extra == "all"
+Requires-Dist: pydocstyle; extra == "all"
+Requires-Dist: numpy; extra == "all"
+Requires-Dist: sphinx; extra == "all"
+Requires-Dist: sphinx_rtd_theme; extra == "all"
+Requires-Dist: sphinxcontrib-napoleon; extra == "all"
+Requires-Dist: sphinx_click; extra == "all"
+Requires-Dist: mock; extra == "all"
+Requires-Dist: pytest; extra == "all"
+Requires-Dist: pytest-cov; extra == "all"
+Requires-Dist: pytest-mock; extra == "all"
+Requires-Dist: easyvvuq; extra == "all"
+Requires-Dist: qcg-pilotjob; extra == "all"
+Provides-Extra: dev
+Requires-Dist: yapf; extra == "dev"
+Requires-Dist: tox; extra == "dev"
+Requires-Dist: flake8; extra == "dev"
+Requires-Dist: pydocstyle; extra == "dev"
+Requires-Dist: numpy; extra == "dev"
+Requires-Dist: sphinx; extra == "dev"
+Requires-Dist: sphinx_rtd_theme; extra == "dev"
+Requires-Dist: sphinxcontrib-napoleon; extra == "dev"
+Requires-Dist: sphinx_click; extra == "dev"
+Provides-Extra: test
+Requires-Dist: mock; extra == "test"
+Requires-Dist: pytest; extra == "test"
+Requires-Dist: pytest-cov; extra == "test"
+Requires-Dist: pytest-mock; extra == "test"
+Provides-Extra: vvuq
+Requires-Dist: easyvvuq; extra == "vvuq"
+Provides-Extra: qcg
+Requires-Dist: qcg-pilotjob; extra == "qcg"
+Dynamic: author-email
+Dynamic: keywords
+Dynamic: license-file
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
