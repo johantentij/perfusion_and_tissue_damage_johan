@@ -1,5 +1,6 @@
 desist==0.1.0
 docopt==0.6.2
+numpy==1.21.3
 matplotlib==3.4.3
 meshio==4.4.6
 nibabel==3.2.1

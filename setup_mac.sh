@@ -49,12 +49,6 @@ echo "Installing in-silico-trial..."
 conda run -n "$ENV_NAME" python -m pip install \
     --no-cache-dir "$PROJECT_DIR/in-silico-trial"
 
-# 5. Configure project paths
-echo "Configuring environment variables..."
-
-conda env config vars set -n "$ENV_NAME" \
-    PYTHONPATH="$PROJECT_DIR/bloodflow"
-
 # 6. Install stripped mgmetis
 echo "Installing mgmetis..."
 
