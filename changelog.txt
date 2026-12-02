@@ -1,0 +1,25 @@
+1. Made the dockerfile work with the setup_linux file, added more stuff from Lucia's personal dockerfile
+2. Updated requirements for apple silicon compatibility
+
+Checked if updated modules were compatible using upgrade-impact (pypi), results of the assessments:
+Conflicts:
+
+base/requirements:				    upgrade-impact assesment:		    manual review:
+-matplotlib 3.4.3 -> min 3.5.0 		Needs further review (31 cases)		Okay! no changed arguments passed
+-pandas 1.1.0 -> min 1.4.0			Needs further review (2 cases)		Okay! data is only read, copying not neccesary
+-scipy 1.7.1 -> min 1.7.3			Okay!
+-tables 3.7.0 -> min 3.10.0			Okay! (but requires python 3.10)
+-untangle 1.1.1 -> min 1.2.1		No wheel available				    Okay! only backend changed
+
+bloodflow/requirements:
+-h5py 3.5.0 -> min 3.7.0			Okay!
+-lxml 4.6.4 -> min 4.9.3			Okay!
+-matplotlib 3.4.3 -> min 3.5.0		Needs further review (31 cases)		Okay! no changed arguments passed
+-pyacvd 0.2.7 -> min 0.2.8			Okay!
+-PyQt5 5.15.6 -> min 5.15.10		Okay!
+-scipy 1.7.1 -> min 1.7.3			Okay!
+
+in-silico-trial/requirements:
+-PyYAML 5.3.1 -> min 6.0			Needs further review (33 cases)	    Okay! loader passed explicitly every time
+-pandas 1.1.0 -> min 1.4.0			Needs further review (2 cases)		Okay! data is only read, copying not neccesary
+

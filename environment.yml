@@ -8,9 +8,10 @@ dependencies:
     - fenics
     - pip 
     - mpich
-    - mpi4py
+    - mpi4py<4
     - cmake
     - cython
     - setuptools<70
     - wheel
     - pyqt
+    - pytables=3.9.2

@@ -34,22 +34,7 @@ else
     conda env create -f environment.yml
 fi
 
-# 3. Install pip dependencies
-echo "Installing Python requirements..."
-
-conda run -n "$ENV_NAME" python -m pip install \
-    --upgrade pip distlib
-
-conda run -n "$ENV_NAME" python -m pip install \
-    --no-cache-dir -r requirements.txt
-
-# 4. Install local project package
-echo "Installing in-silico-trial..."
-
-conda run -n "$ENV_NAME" python -m pip install \
-    --no-cache-dir "$PROJECT_DIR/in-silico-trial"
-
-# 6. Install stripped mgmetis
+# 3. Install stripped mgmetis
 echo "Installing mgmetis..."
 
 tar xf mgmetis_minus_parmetis.tar.xz
@@ -65,6 +50,33 @@ else
 fi
 
 rm -rf mgmetis_minus_parmetis
+
+# 4. Install local project packages
+echo "Installing in-silico-trial..."
+
+conda run -n "$ENV_NAME" python -m pip install \
+    --no-cache-dir "$PROJECT_DIR/in-silico-trial"
+
+echo "Installing bloodflow..."
+
+# bloodflow expects its own copy of in-silico-trial, create a temporary
+# symlink to avoid changing the code
+ln -s ../in-silico-trial bloodflow/in-silico-trial
+
+conda run -n "$ENV_NAME" python -m pip install \
+    --no-cache-dir "$PROJECT_DIR/bloodflow"
+
+# remove symlink
+rm bloodflow/in-silico-trial
+
+# 5. Install pip dependencies
+echo "Installing Python requirements..."
+
+conda run -n "$ENV_NAME" python -m pip install \
+    --upgrade pip distlib
+
+conda run -n "$ENV_NAME" python -m pip install \
+    --no-cache-dir -r requirements.txt
 
 echo ""
 echo "======================================"

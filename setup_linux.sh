@@ -20,11 +20,6 @@ if ! command -v conda >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! command -v xcode-select >/dev/null 2>&1; then
-    echo "ERROR: Xcode Command Line Tools are required."
-    exit 1
-fi
-
 # 2. Create or update Conda environment
 if conda env list | grep -qE "^${ENV_NAME}[[:space:]]"; then
     echo "Updating existing Conda environment..."
@@ -34,16 +29,7 @@ else
     conda env create -f environment.yml
 fi
 
-# 3. Install pip dependencies
-echo "Installing Python requirements..."
-
-conda run -n "$ENV_NAME" python -m pip install \
-    --upgrade pip distlib
-
-conda run -n "$ENV_NAME" python -m pip install \
-    --no-cache-dir -r requirements.txt
-
-# 4. Install local project packages
+# 3. Install local project packages
 echo "Installing in-silico-trial..."
 
 conda run -n "$ENV_NAME" python -m pip install \
@@ -51,8 +37,24 @@ conda run -n "$ENV_NAME" python -m pip install \
 
 echo "Install bloodflow..."
 
+# bloodflow expects its own copy of in-silico-trial, create a temporary
+# symlink to avoid changing the code
+ln -s ../in-silico-trial bloodflow/in-silico-trial
+
 conda run -n "$ENV_NAME" python -m pip install \
     --no-cache-dir "$PROJECT_DIR/bloodflow"
+
+# remove symlink
+rm bloodflow/in-silico-trial
+
+# 4. Install pip dependencies
+echo "Installing Python requirements..."
+
+conda run -n "$ENV_NAME" python -m pip install \
+    --upgrade pip distlib
+
+conda run -n "$ENV_NAME" python -m pip install \
+    --no-cache-dir -r requirements.txt
 
 
 
