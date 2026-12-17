@@ -164,7 +164,7 @@ if rank == 0:
     print('Step 2: Defining and solving governing equations')
 start2 = time.time()
 
-lin_solver, precond, rtol, mon_conv, init_sol = 'bicgstab', 'petsc_amg', False, False, False
+lin_solver, precond, rtol, mon_conv, init_sol = 'bicgstab', 'petsc_amg', 1e-10, False, False
 
 exit_program = False
 if not GeneralFunctions.is_non_zero_file(coupled_resistance_file):
@@ -243,9 +243,12 @@ if not GeneralFunctions.is_non_zero_file(coupled_resistance_file):
                                      index] * 1e-3  # * correction  # todo scaling to compensate for low bc resolution
 
         def estimate_resistance(patient):
+            oned_time = time.time()
             patient.Run1DSteadyStateModel(model="Linear", tol=1e-12, clotactive=clotactive, PressureInlets=True,
                                           coarseCollaterals=coarseCollaterals, frictionconstant=frictionconstant,
                                           scale_resistance=False)
+            print("1d solve time:", time.time() - oned_time)
+
             rel_tol = 1e-5
             relative_residual = 1
             while relative_residual > rel_tol:
@@ -453,7 +456,12 @@ if exit_program:
 
 
 # %% RUN COUPLED MODEL
+
+# add FEM evaluation counter
+n_eval = [0]
+
 def coupledmodel(P, stopp):
+    n_eval[0] += 1
     stopp[0] = comm.bcast(stopp[0], root=0)
     # update boundary file and vessel outlet
     if rank == 0:

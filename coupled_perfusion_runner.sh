@@ -6,31 +6,57 @@
 # git clone https://gitlab.computationalscience.nl/insist/1d-blood-flow.git
 # mv 1d-blood-flow bloodflow
 
-if [ -d "./brain_meshes" ] 
-then
-    echo "The archive of brain_meshes has been extracted already"
-else
-    echo "The archive of brain_meshes will be extracted" 
-    tar xf brain_meshes.tar.xz
-fi
+readonly MPI_CORES=6
+
+# if [ -d "./brain_meshes" ] 
+# then
+#     echo "The archive of brain_meshes has been extracted already"
+# else
+#     echo "The archive of brain_meshes will be extracted" 
+#     tar xf brain_meshes.tar.xz
+# fi
+
+# cd perfusion
+# if [ -e "../brain_meshes/b0000/permeability/K1_form.h5" ] 
+# then
+#     echo "The permeability tensor form has been computed already"
+# else
+#     echo "The permeability tensor form will be computed" 
+#     mpirun -n 10 python3 permeability_initialiser.py
+# fi
 
 cd perfusion
-if [ -e "../brain_meshes/b0000/permeability/K1_form.h5" ] 
-then
-    echo "The permeability tensor form has been computed already"
-else
-    echo "The permeability tensor form will be computed" 
-    mpirun -n 10 python3 permeability_initialiser.py
-fi
-
 cp -R ../bloodflow/DataFiles/DefaultPatient/ "./patient_0/"
-mkdir -p "./patient_0/perfusion"
+
+echo "making bloodflow files"
 python3 ../bloodflow/Blood_Flow_1D/GenerateBloodflowFiles.py "./patient_0/"
 python3 convert_msh2hdf5.py "./patient_0/bf_sim/clustered_mesh.msh"  "./patient_0/bf_sim/clustered_mesh"
 
+# remove existing results if present
+if [ -e "./patient_0/perfusion" ] 
+then 
+    rm -rf "./patient_0/perfusion"
+fi
+mkdir -p "./patient_0/perfusion"
+
+# make permeability folder if not already there
+if [ ! -e "./patient_0/permeability" ]
+then 
+    mkdir -p "./patient_0/permeability"
+fi
+
+# check for precomputed permeability tensor
+if [ -e "./patient_0/permeability/K1_form.h5" ]
+then 
+    echo "The permeability tensor form has been computed already"
+else
+    echo "The permeability tensor form will be computed"
+    mpirun -n "$MPI_CORES" python3 permeability_initialiser.py
+fi
+
 rm -f "./patient_0/bf_sim/Coupled_resistance.csv"
-mpirun -n 10 python3 coupled_flow_solver.py
+mpirun -n "$MPI_CORES" python3 coupled_flow_solver.py
 cp -R  ./patient_0/perfusion/ "./patient_0/perfusion_healthy/"
-mpirun -n 10 python3 coupled_flow_solver.py
+mpirun -n "$MPI_CORES" python3 coupled_flow_solver.py
 cp -R ./patient_0/perfusion/ "./patient_0/perfusion_stroke/"
 python3 infarct_calculation_thresholds.py --baseline "./patient_0/perfusion_healthy/perfusion.xdmf" --occluded "./patient_0/perfusion_stroke/perfusion.xdmf"

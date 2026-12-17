@@ -2,7 +2,7 @@ input:
   inlet_BC_type: DBC
   inlet_boundary_file: ./patient_0/bf_sim/boundary_condition_file.csv
   mesh_file: ./patient_0/bf_sim/clustered_mesh.xdmf
-  permeability_folder: ../brain_meshes/b0000/permeability/
+  permeability_folder: ./patient_0/permeability/
   read_inlet_boundary: true
 optimisation:
   FGtarget: 64.48896831397346

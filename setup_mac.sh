@@ -43,7 +43,7 @@ if [ -d "$PROJECT_DIR/mgmetis_minus_parmetis" ]; then
     conda run -n "$ENV_NAME" python -m pip install \
         --no-build-isolation \
         --no-cache-dir \
-        "$PROJECT_DIR/mgmetis_minus_parmetis"
+        "$PROJECT_DIR/mgmetis_minus_parmetis/mgmetis-0.1.1"
 else
     echo "ERROR: mgmetis_minus_parmetis directory not found."
     exit 1

@@ -7,16 +7,19 @@ input:
   # file specifying inlet boundary conditions
   inlet_boundary_file: boundary_data/BCs.csv
   # mesh file path
-  mesh_file: ../brain_meshes/b0000/clustered.xdmf
+  # mesh_file: ../brain_meshes/b0000/clustered.xdmf
+  mesh_file: ./patient_0/bf_sim/clustered_mesh.xdmf
   # path of folder containing pre-computed permeability tensor form 
-  permeability_folder: ../brain_meshes/b0000/permeability/
+  # permeability_folder: ../brain_meshes/b0000/permeability/
+  permeability_folder: ./patient_0/permeability/
   # read inlet boundary file (no-false or yes-true)
   read_inlet_boundary: false
 output:
   # compute pre-determined averages (no-false or yes-true, old implementations)
   comp_ave: false
   # path of the folder storing results
-  res_fldr: ../VP_results/p0000/perfusion_healthy/
+  # res_fldr: ../VP_results/p0000/perfusion_healthy/
+  res_fldr: ./patient_0/perfusion_only/
   # list of saved variables including any of the following
   # {'beta12','beta23','K1','K2','K3','perfusion','press1','press2','press3','vel1','vel2','vel3'}
   res_vars: {'press1','press2','press3','vel1','vel2','perfusion','beta12','beta23'}
@@ -47,9 +50,9 @@ physical:
   p_venous: 0.0
 simulation:
   # finite element approximation order used for the pressure field
-  fe_degr: 1
+  fe_degr: 2
   # model type --> 1 arteriole compartment ('a'); arteriole-capillary-venule compartments ('acv')
-  model_type: 'a'
+  model_type: 'acv'
   # finite element approximation order used for the velocity field
   vel_order: 1
 optimisation:
